@@ -1,0 +1,368 @@
+/* ─────────────────────────────────────────
+   CSS Custom Properties (variables)
+───────────────────────────────────────── */
+:root {
+    --gold:        #c9a84c;
+    --gold-light:  #e8c97a;
+    --gold-dim:    rgba(201, 168, 76, 0.25);
+    --dark:        #0d0d0d;
+    --dark-mid:    #161616;
+    --dark-panel:  #1c1a18;
+    --off-white:   #f0ebe3;
+    --muted:       #8a8070;
+    --card-w:      560px;
+    --card-h:      320px;
+    --radius:      16px;
+}
+
+/* ─────────────────────────────────────────
+   Reset & Base
+───────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ─────────────────────────────────────────
+   Body
+───────────────────────────────────────── */
+body {
+    font-family: 'Josefin Sans', Georgia, serif;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    gap: 28px;
+    overflow: hidden;
+}
+
+/* Ambient glow behind card */
+body::before {
+    content: '';
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ─────────────────────────────────────────
+   Page title
+───────────────────────────────────────── */
+.page-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: 13px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* ─────────────────────────────────────────
+   Card scaffold — perspective + flip
+───────────────────────────────────────── */
+.card-container {
+    perspective: 1200px;
+    text-align: center;
+}
+
+.card {
+    width: var(--card-w);
+    height: var(--card-h);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.45, 0.05, 0.22, 1.0);
+    cursor: pointer;
+}
+
+/* Flip on hover OR keyboard focus */
+.card-container:hover .card,
+.card-container:focus-within .card {
+    transform: rotateY(180deg);
+}
+
+/* ─────────────────────────────────────────
+   Shared face styles
+───────────────────────────────────────── */
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    border: 1px solid rgba(201, 168, 76, 0.18);
+    box-sizing: border-box;
+    padding: 0;
+}
+
+/* Thin gold top-edge accent line */
+.card-front::before,
+.card-back::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    z-index: 10;
+}
+
+/* ─────────────────────────────────────────
+   FRONT — two-column layout
+───────────────────────────────────────── */
+.card-front {
+    background: var(--dark-panel);
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    pointer-events: none;
+}
+
+/* Left column — photo */
+.front-photo {
+    position: relative;
+    overflow: hidden;
+    background: #111;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.88;
+    filter: grayscale(20%);
+    transition: opacity 0.4s, filter 0.4s;
+    border-radius: 0;
+    border: none;
+    margin: 0;
+}
+
+.card-container:hover .profile-img {
+    opacity: 0.7;
+}
+
+/* Diagonal slice between photo and info columns */
+.front-photo::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -20px;
+    width: 40px;
+    height: 100%;
+    background: var(--dark-panel);
+    transform: skewX(-4deg);
+    z-index: 2;
+}
+
+/* Right column — info */
+.front-info {
+    padding: 36px 32px 36px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
+    position: relative;
+    z-index: 3;
+}
+
+.front-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2px;
+}
+
+.front-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--off-white);
+    text-align: left;
+}
+
+.front-name em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold-light);
+}
+
+.front-title {
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* ─────────────────────────────────────────
+   BACK
+───────────────────────────────────────── */
+.card-back {
+    background: var(--dark-mid);
+    transform: rotateY(180deg);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 32px 44px 28px;
+    gap: 0;
+}
+
+/* Decorative corner bracket */
+.card-back::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 28px;
+    height: 28px;
+    border-bottom: 1px solid var(--gold-dim);
+    border-right: 1px solid var(--gold-dim);
+}
+
+.back-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.back-tag {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.back-bio {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 16px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--off-white);
+    max-width: 400px;
+    text-align: left;
+}
+
+/* Contact details row */
+.back-contacts {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.back-contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.back-contact-label {
+    font-size: 8px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.back-contact-value {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--off-white);
+}
+
+/* ── Social links on the back ── */
+.back-social {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+}
+
+.back-social a {
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    padding: 5px 12px;
+    border-radius: 2px;
+    transition: color 0.25s, border-color 0.25s, background 0.25s;
+    /* ensure links are clickable on the flipped face */
+    position: relative;
+    z-index: 5;
+}
+
+.back-social a:hover,
+.back-social a:focus {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: var(--gold-dim);
+    outline: none;
+}
+
+/* Footer row — monogram + CTA button */
+.back-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201, 168, 76, 0.1);
+    padding-top: 14px;
+}
+
+.back-monogram {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: rgba(201, 168, 76, 0.35);
+    letter-spacing: 0.1em;
+}
+
+.back-cta {
+    font-family: 'Josefin Sans', Georgia, sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--gold);
+    padding: 9px 20px;
+    border-radius: 2px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 5;
+    transition: background 0.25s, letter-spacing 0.25s;
+}
+
+.back-cta:hover,
+.back-cta:focus {
+    background: var(--gold-light);
+    letter-spacing: 0.36em;
+    outline: none;
+}
+
+/* ─────────────────────────────────────────
+   "Hover to flip" instruction label
+───────────────────────────────────────── */
+.instruction {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.card-container:hover ~ .instruction {
+    opacity: 0;
+}
+
